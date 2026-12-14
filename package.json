@@ -1,0 +1,15 @@
+{
+  "name": "orbital-market-intelligence-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Orbital Market Intelligence's PlayPulse agent: Builds an app-market map from scratch: chart lists across 8 countries, a similar-apps graph expansion, details for hundreds of apps, streamed review exports (10k newest reviews each) for the biggest players, and developer catalogue cursor walks. Spends on the order of two thousand credits per full run.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node agent.mjs",
+    "dry-run": "node agent.mjs --dry-run"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
