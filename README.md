@@ -20,7 +20,7 @@ node agent.mjs --dry-run   # prints the plan + credit estimate, no API calls
 node agent.mjs             # live run -> showcase/ (report, dashboard, dataset) + telemetry.jsonl appended
 ```
 
-Behaviour contract (PlayPulse agent guide: https://gplayapiv2.fly.dev/llms.txt): check `GET /v2/me/credits` first; on 402 stop and report (never retry-loop); on 429/504 honour `Retry-After` with backoff. Long runs are budget-guarded and checkpointed where paging is involved — re-running resumes instead of re-spending.
+Behaviour contract (PlayPulse agent guide: https://gplayapiv2.fly.dev/llms.txt): check `GET /v2/me/credits` first; on 402 stop and report (never retry-loop); on 429/504 honour `Retry-After` with backoff. Long runs are budget-guarded and flush telemetry incrementally, but do not checkpoint paging/audit state — an interrupted run restarts and re-spends. Adding checkpoint/resume is the known next improvement (flagged by this repo's own OpenCode session).
 
 ## Outputs
 
